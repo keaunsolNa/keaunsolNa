@@ -1,6 +1,6 @@
 <h1 align="center">Na Keaunsol</h1>
 <p align="center">
-  Backend Engineer · 4년차 · Spring · Elasticsearch · HR 도메인 → AI 확장 중
+  Backend Engineer · 5년차 · Spring · Elasticsearch · HR 도메인 → AI 확장 중
 </p>
 
 <p align="center">
@@ -13,7 +13,7 @@
 
 ### 어떤 개발자인가
 
-- **HR 도메인 SI 4년차** — 현재 이지스 자산운용 e-HR 구축의 근태·사회보험 PL. SK바이오로직스 · SL글로벌 · 포스코인터내셔널 HR 플랫폼에서 사회보험·퇴직금·연말정산·Self-Resume 모듈 설계·구현
+- **HR 도메인 SI 5년차** — 현재 이지스 자산운용 e-HR 구축의 근태·사회보험 PL. SK바이오로직스 · SL글로벌 · 포스코인터내셔널 HR 플랫폼에서 사회보험·퇴직금·연말정산·Self-Resume 모듈 설계·구현
 - **Spring + Elasticsearch + Oracle** — Oracle 파편화 코드 체계를 4단계 계층 ES 인덱스로 재설계, Nori 분석기 기반 한국어 검색. 패키지 표준 DB를 Oracle 19c에서 Tibero 7로 이관
 - **AI 도구를 직접 만들어 쓰는 백엔드** — AI 구독 사용량 대시보드, 일일 트렌드 수집기, LeetCode 자동 리뷰 도구, 숏폼 자동 생산 파이프라인 제작·운영
 - **운영까지 책임지는 사람** — Heroku R14 메모리 트러블슈팅 · G1GC 튜닝 · GitHub Actions → AWS ECR → EC2(SSM) 자동 배포

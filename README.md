@@ -6,7 +6,7 @@
 <p align="center">
   <a href="https://keaunsolna.github.io/keaunsolNa/">📄 Portfolio</a> ·
   <a href="https://ks-awesome.notion.site/Na_KeaunSol_Coding_Study-b341f3bb4bc943c5b698e9808306f44c">📚 Study Archive</a> ·
-  <a href="mailto:knsol1992@naver.com">✉️ Email</a>
+  <a href="mailto:knsol19921@gmail.com">✉️ Email</a>
 </p>
 
 ---

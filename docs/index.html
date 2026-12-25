@@ -158,6 +158,7 @@ section { padding: 120px 0; border-bottom: 1px solid var(--line); }
   .project-header { grid-template-columns: 1fr; gap: 12px; }
   .project-subtitle, .project-meta, .project-footer { margin-left: 0; }
   .project-body { grid-template-columns: 1fr; gap: 32px; }
+  .project-body > * { grid-column: 1 / -1 !important; }
   .outcome-row { grid-template-columns: repeat(2, 1fr); }
 }
 
@@ -170,7 +171,10 @@ section { padding: 120px 0; border-bottom: 1px solid var(--line); }
 .skill-items .primary { font-weight: 600; color: var(--fg); }
 .skill-items .sep { color: var(--faint); margin: 0 6px; }
 .skill-items .note { color: var(--faint); font-size: 12px; }
-@media (max-width: 720px) { .skills-grid { grid-template-columns: 1fr; } }
+@media (max-width: 720px) { .skills-grid { grid-template-columns: minmax(0, 1fr); } }
+.skill-items .sep::after { content: '\200B'; }
+.project-body > *, .skill-cat { min-width: 0; }
+.impl-list code, .block-content code { overflow-wrap: anywhere; }
 
 .algo-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 96px; align-items: start; }
 .algo-hero { padding: 40px 0; }
@@ -280,10 +284,10 @@ footer { padding: 40px 48px; border-top: 1px solid var(--line); font-family: var
         <p class="hero-sub">단순히 작동하는 코드가 아닌,<br>오래 유지될 수 있는 <em style="font-style:italic;">구조</em>를 만드는 개발자.</p>
       </div>
       <div class="hero-right">
-        <div class="hero-meta">Backend &amp; Full-stack Engineer<br><span>3 years 7 months</span> of building<br>HR solutions &middot; Platform services &middot; AI agents</div>
+        <div class="hero-meta">Backend &amp; Full-stack Engineer<br><span>4 years 3 months</span> of building<br>HR solutions &middot; Platform services &middot; AI agents</div>
         <div class="hero-stats">
-          <div class="stat"><div class="val">3.7<span style="font-size:22px;color:var(--muted);">Y</span></div><div class="lbl">Experience</div></div>
-          <div class="stat"><div class="val">6<span style="font-size:22px;color:var(--muted);">+</span></div><div class="lbl">Projects</div></div>
+          <div class="stat"><div class="val">4.3<span style="font-size:22px;color:var(--muted);">Y</span></div><div class="lbl">Experience</div></div>
+          <div class="stat"><div class="val">8<span style="font-size:22px;color:var(--muted);">+</span></div><div class="lbl">Projects</div></div>
           <div class="stat"><div class="val">560<span style="font-size:22px;color:var(--muted);">D</span></div><div class="lbl">Algo Streak</div></div>
         </div>
       </div>
@@ -299,8 +303,8 @@ footer { padding: 40px 48px; border-top: 1px solid var(--line); font-family: var
       <div class="about-body">
         <p class="about-lead">HR 도메인의 복잡한 비즈니스 로직을 <em>직접 설계·구현</em>하며, 공통 모듈 구조화 · 쿼리 튜닝 · SSO 연동 · <em>Elasticsearch 계층 재설계</em>까지 기능 구현을 넘어 시스템 품질까지 함께 고민합니다.</p>
         <p>커리어 초반 <strong>화이트정보통신</strong>에서 HR 패키지의 권한·공통코드·전자결재 같은 공통 모듈을 전담하고, 신규 패키지의 프로퍼티 서버를 단독 구축하며 <em>레거시를 지속 가능한 구조로 옮기는</em> 경험을 했습니다. AS-IS Oracle에 파편화되어 있던 수백 개 공통코드·수천 개 코드 디테일을 <strong>BizUnit → CodeSys → CodeKind → Code 4단계 계층 구조</strong>로 재설계하고, Nori 한국어 분석기와 Keyword/Text 하이브리드 매핑, Bulk API 기반 이관 파이프라인으로 옮긴 경험이 이후 모든 설계의 뿌리가 되었습니다. 이 프로젝트는 Spring Boot 3.x 기반 Java + Kotlin 혼합 구성으로 진행해 <strong>Kotlin 실무 경험의 시작점</strong>이기도 합니다.</p>
-        <p>현재 <strong>휴먼컨설팅그룹</strong>에서는 SK바이오로직스 · SL글로벌 · 포스코인터내셔널 등 대기업 HR 플랫폼의 사회보험·퇴직금·연말정산 모듈을 전담 구축하며, Azure AD SSO 단독 적용, 쿼리 튜닝으로 병목 <strong>10초 이상 단축</strong>, 40+개 파일 <strong>약 8,000 LOC 단독 기여</strong> 등 실제 운영 성능을 개선해 왔습니다.</p>
-        <p>개인·팀 프로젝트에서는 린 스타트업 기반 서비스 기획부터 백엔드 전 구간 단독 설계·구현까지 경험하며, SSO · 크롤링 · 검색 · Push 알림 · AI Multi-Agent 등 다양한 기술을 실제 문제 해결에 적용했습니다. 최근에는 Claude Code와 Groq · DeepL API를 활용해 <strong>개발 생산성 도구(dev-trends, leetCodeHelper)를 직접 제작·운영</strong>하며 AI로 확장하는 백엔드 개발자로 한 걸음 더 나아가고 있습니다.</p>
+        <p>현재 <strong>휴먼컨설팅그룹</strong>에서는 <strong>이지스 자산운용 e-HR 구축의 근태·사회보험 PL</strong>을 맡고 있습니다. 앞서 SK바이오로직스 · SL글로벌 · 포스코인터내셔널 등 대기업 HR 플랫폼에서 사회보험·퇴직금·연말정산 모듈과 Self-Resume을 구축하며 Azure AD SSO 단독 적용, 쿼리 튜닝으로 병목 <strong>10초 이상 단축</strong>, 40+개 파일 <strong>약 8,000 LOC 단독 기여</strong>의 성과를 냈고, 본사에서는 패키지 표준 DB를 Oracle 19c에서 Tibero 7로 이관했습니다.</p>
+        <p>개인·팀 프로젝트에서는 서비스 기획부터 백엔드 설계·구현, 배포·운영까지 경험하며 SSO · 크롤링 · 검색 · Push 알림 · AI Multi-Agent 등 다양한 기술을 실제 문제 해결에 적용했습니다. 최근에는 <strong>10개 AI 서비스 API를 연동한 Spring Boot 백엔드를 GCP Cloud Run에 배포하고 테스트 124개로 검증</strong>하며 운영하고 있습니다.</p>
       </div>
     </div>
   </div>
@@ -309,7 +313,7 @@ footer { padding: 40px 48px; border-top: 1px solid var(--line); font-family: var
 <section id="experience">
   <div class="wrap">
     <div class="section-label"><span class="num">§ 02</span><span class="dot"></span><span>Experience</span><span class="dot"></span><span>경력</span></div>
-    <h2 class="section-title">3년 7개월,<br>HR 도메인의 <em>중심에서</em>.</h2>
+    <h2 class="section-title">4년 3개월,<br>HR 도메인의 <em>중심에서</em>.</h2>
 
     <div class="exp-item">
       <div class="exp-period">2024.04 — 재직중<span class="role">백엔드/풀스택 엔지니어</span></div>
@@ -319,8 +323,24 @@ footer { padding: 40px 48px; border-top: 1px solid var(--line); font-family: var
         <ul class="exp-projects">
           <li class="exp-project">
             <div class="exp-project-head">
+              <div class="exp-project-name">이지스 자산운용 e-HR 구축 · 근태·사회보험 PL</div>
+              <div class="exp-project-date">2026.09 — 현재</div>
+            </div>
+            <div class="exp-project-desc"><strong>근태·사회보험 PL</strong> — 제도의 예외 규칙을 고객과 회의로 확정하고 화면·프로시저 설계와 개발에 반영, 복리후생 모듈 개발 병행. 연차 촉진·유연근무·모성보호 제도를 화면과 프로시저로 설계·개발하고, <strong>그룹웨어 전자결재 연동을 설계·구현</strong>. 개발 DB를 Oracle 19c로 전환하고 DDL 반영 절차를 자동화.</div>
+            <div class="exp-project-stack">Java · JSP · IBSheet · Vue.js · Oracle 19c · PL-SQL</div>
+          </li>
+          <li class="exp-project">
+            <div class="exp-project-head">
+              <div class="exp-project-name">본사 — 패키지 표준 보안 개선 · DB 이관</div>
+              <div class="exp-project-date">2026.07 — 2026.08</div>
+            </div>
+            <div class="exp-project-desc"><strong>Sparrow(SAST) 기반 보안 취약점 조치</strong> — 정적 분석 도구가 탐지한 보안 위배 사항을 분류하고 패키지 표준 소스에서 직접 수정해, 파생되는 각 고객사 프로젝트에 일괄 적용되도록 구조화. <strong>패키지 표준 DB를 Oracle 19c에서 Tibero 7로 이관</strong>하고 절차와 PL/SQL 수정 방법을 매뉴얼로 작성.</div>
+            <div class="exp-project-stack">Java · JSP · Sparrow(SAST) · Oracle 19c · Tibero 7 · PL-SQL</div>
+          </li>
+          <li class="exp-project">
+            <div class="exp-project-head">
               <div class="exp-project-name">포스코인터내셔널 HR 통합플랫폼 구축</div>
-              <div class="exp-project-date">2026.03 — 현재</div>
+              <div class="exp-project-date">2026.03 — 2026.06</div>
             </div>
             <div class="exp-project-desc"><strong>Self-Resume 기능 전담 구현</strong> — 임직원 개개인이 자신의 이력서를 인사 사이트에 직접 등록·관리하고 보직 변경 등 인사 프로세스에 적극적으로 활용할 수 있는 자기 PR 페이지 설계 및 개발. 이력서 메인 화면 <strong>16개 비즈니스 메서드</strong>와 사내경험·주요성과·자격면허·경력개발계획 등 <strong>7개 모듈 단독 개발</strong>.</div>
             <div class="exp-project-stack">JSP · Java · XML · Vue.js</div>
@@ -330,7 +350,7 @@ footer { padding: 40px 48px; border-top: 1px solid var(--line); font-family: var
               <div class="exp-project-name">SL글로벌 통합 인사시스템 신규 구축</div>
               <div class="exp-project-date">2025.02 — 2026.03</div>
             </div>
-            <div class="exp-project-desc"><strong>사회보험·퇴직금 모듈 40+개 파일 단독 기여(약 8,000 LOC) · 연말정산 프로시저 레거시 개선</strong> — 복잡도 높은 연산·신고·전표·전자결재 로직 전담. 사회보험(10개, ~1,400 LOC): 자격관리·피부양자/분할납부 신고·4대 보험 조회. 퇴직금(30개, ~6,700 LOC): 임원가산금·IRP·퇴직금 계산/시뮬레이션·지급명세서·전표관리·전자결재 연동. <strong>DB 프로시저·함수 신규 설계</strong> — 피부양자 생성, 퇴직금 시뮬레이션(레거시 개선), 수당 조회 함수 등.</div>
+            <div class="exp-project-desc"><strong>사회보험·퇴직금 모듈 40+개 파일 단독 기여(약 8,000 LOC) · 연말정산 프로시저 레거시 개선</strong> — 복잡도 높은 연산·신고·전표·전자결재 로직 전담. 사회보험(10개, ~1,400 LOC): 자격관리·피부양자/분할납부 신고·4대 보험 조회. 퇴직금(30개, ~6,700 LOC): 임원가산금·IRP·퇴직금 계산/시뮬레이션·지급명세서·전표관리·전자결재 연동. <strong>DB 프로시저·함수 신규 설계</strong> — 피부양자 생성, 퇴직금 시뮬레이션(레거시 개선), 수당 조회 함수 등. <strong>오픈 이후 PL 부재 대응</strong> — 담당 PL이 자리를 비운 약 2주간 급여 마감과 퇴직금 지급·전표 처리를 맡아 진행.</div>
             <div class="exp-project-stack">JSP · Java · XML · Vue.js · Oracle · PL-SQL</div>
           </li>
           <li class="exp-project">
@@ -338,7 +358,7 @@ footer { padding: 40px 48px; border-top: 1px solid var(--line); font-family: var
               <div class="exp-project-name">SK바이오로직스 New HR 구축</div>
               <div class="exp-project-date">2024.04 — 2025.02</div>
             </div>
-            <div class="exp-project-desc">사회보험 · 퇴직금 · 연말정산 인사시스템 구축, 외부 인터페이스 연동. MS Azure AD 기반 <strong>SSO 로그인 단독 구축</strong>(OAuth2 Authorization Code Flow 분석 후 적용), 쿼리 튜닝으로 <strong>병목 10초 이상 단축</strong>.</div>
+            <div class="exp-project-desc">사회보험 · 퇴직금 · 연말정산 인사시스템 구축, 외부 인터페이스 연동. MS Azure AD 기반 <strong>SSO 로그인 단독 구축</strong>(OAuth2 Authorization Code Flow 분석 후 적용), 쿼리 튜닝으로 <strong>병목 10초 이상 단축</strong>. 오픈 이후 서버 메모리가 100%에서 내려가지 않는 장애를 APM으로 추적해 <strong>파일 업로드 반복문의 무한루프를 찾아 수정</strong>.</div>
             <div class="exp-project-stack">JSP · Java · XML · Vue.js · Oracle · Azure AD</div>
           </li>
         </ul>
@@ -378,7 +398,7 @@ footer { padding: 40px 48px; border-top: 1px solid var(--line); font-family: var
           <li class="exp-project">
             <div class="exp-project-head">
               <div class="exp-project-name">LS오토모티브 패키지 기능 추가</div>
-              <div class="exp-project-date">2024.02 — 2024.03</div>
+              <div class="exp-project-date">2023.02 — 2023.03</div>
             </div>
             <div class="exp-project-desc">반반차 기능 추가 — JSP 수정 및 신규 생성, 프로시저 추가·수정.</div>
             <div class="exp-project-stack">JSP · PL/SQL</div>
@@ -393,16 +413,80 @@ footer { padding: 40px 48px; border-top: 1px solid var(--line); font-family: var
   <div class="wrap">
     <div class="section-label"><span class="num">§ 03</span><span class="dot"></span><span>Projects</span><span class="dot"></span><span>주요 프로젝트</span></div>
     <h2 class="section-title">설계 패턴을<br>실전으로 <em>옮기다</em>.</h2>
-    <p class="projects-intro">전략 패턴 · 템플릿 메서드 · JWT 이중 토큰 · AOP 기반 성능 로깅 · Hexagonal Architecture · Multi-Agent — 교과서적 설계 패턴을 실제 문제 해결에 옮기는 것. 서비스 안정성과 확장성을 함께 고민하는 것. 여섯 개의 프로젝트로 증명합니다.</p>
+    <p class="projects-intro">전략 패턴 · 템플릿 메서드 · JWT 이중 토큰 · AOP 기반 성능 로깅 · Hexagonal Architecture · Multi-Agent · BYOK 보안 — 교과서적 설계 패턴을 실제 문제 해결에 옮기는 것. 서비스 안정성과 확장성을 함께 고민하는 것. 여덟 개의 프로젝트로 증명합니다.</p>
 
     <article class="project">
       <div class="project-header">
         <div class="project-num">№ 01</div>
+        <h3 class="project-title">Subscribe<span class="it">Inventory</span>.</h3>
+        <span class="project-tag live">● Live</span>
+      </div>
+      <p class="project-subtitle">AI 구독 서비스 사용량 통합 대시보드</p>
+      <p class="project-meta"><span>2026.07 — 운영 중</span> &middot; Individual &middot; Spring Boot · Java 21 · GCP Cloud Run · Firebase</p>
+
+      <div class="project-body">
+        <div class="block-label">Problem</div>
+        <div class="block-content" style="grid-column:2 / -1;">
+          <p>구독형 AI 서비스의 잔여 할당량 · 선불 크레딧 · 이번 달 사용액이 서비스마다 흩어져 있어, <strong>남은 크레딧과 지출을 한눈에 파악하기 어려웠습니다.</strong></p>
+        </div>
+      </div>
+
+      <div class="project-body">
+        <div class="block-label">Architecture</div>
+        <div class="block-content" style="grid-column:2 / -1;">
+          <p>브라우저(Firebase Hosting) → Spring Boot(Cloud Run) → 10개 AI 서비스 API. 각 프로바이더 응답을 <code>parse(JsonNode)</code> 한 지점에 격리하고, 서로 다른 지표(QUOTA · BALANCE · COST)를 표준 모델로 정규화했습니다.</p>
+        </div>
+      </div>
+
+      <div class="project-body">
+        <div class="block-label">Key Implementations</div>
+        <div style="grid-column:2 / -1;">
+          <ol class="impl-list">
+            <li><strong>멀티 프로바이더 정규화</strong> — OpenAI · Anthropic · xAI · ElevenLabs 등 10개 서비스의 상이한 응답을 단일 모델로 통합. 한 서비스가 실패해도 나머지는 정상 반환.</li>
+            <li><strong>BYOK(Bring Your Own Key) 보안</strong> — 사용자 키를 서버에 저장·로깅하지 않고 요청별 중계, 캐시 키는 자격증명의 SHA-256 지문.</li>
+            <li><strong>3모드 인증</strong> — Google 로그인(자체 HS256 JWT 발급) · 공유 토큰 · 개방 모드.</li>
+            <li><strong>Slack 잔여량 알림</strong> — 웹훅 payload AES-256-GCM 암호화 + 키 지문 태깅, <code>hooks.slack.com</code> 프리픽스 검증(SSRF 가드).</li>
+            <li><strong>소진 전망</strong> — Firestore 시간별 히스토리 기반 7일 추이와 소진 예측, 단위가 다른 지표를 ‘남은 일수’로 정규화.</li>
+            <li><strong>키리스 CI/CD</strong> — GitHub Actions Workload Identity Federation → Cloud Run(서울), 테스트 124개 통과 후 배포.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="project-body">
+        <div class="block-label">Outcome</div>
+        <div style="grid-column:2 / -1;">
+          <div class="outcome-row">
+            <div class="outcome"><div class="num">10<span class="unit">→1</span></div><div class="desc">서비스 통합 대시보드</div></div>
+            <div class="outcome"><div class="num">124</div><div class="desc">테스트 (MockWebServer)</div></div>
+            <div class="outcome"><div class="num">BYOK</div><div class="desc">사용자 키 무저장</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-body" style="margin-bottom:0;">
+        <div class="block-label">Stack</div>
+        <div style="grid-column:2 / -1;">
+          <div class="stack-row">
+            <span class="chip">Spring Boot</span><span class="chip">Java 21</span><span class="chip">GCP Cloud Run</span><span class="chip">Cloud Scheduler</span><span class="chip">Firestore</span><span class="chip">Firebase Hosting</span><span class="chip">Docker</span><span class="chip">GitHub Actions</span><span class="chip">MockWebServer</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-footer">
+        <a class="project-link" href="https://github.com/keaunsolNa/SubscribeInventory" target="_blank" rel="noopener">github.com/keaunsolNa/SubscribeInventory ↗</a>
+        <a class="project-link" href="https://subscribeinventory.web.app" target="_blank" rel="noopener">subscribeinventory.web.app ↗</a>
+        <span style="font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:0.04em;">PATTERNS &middot; Provider Isolation · BYOK · WIF</span>
+      </div>
+    </article>
+
+    <article class="project">
+      <div class="project-header">
+        <div class="project-num">№ 02</div>
         <h3 class="project-title">AI <span class="it">Tools</span>.</h3>
         <span class="project-tag accent">● AI Productivity</span>
       </div>
-      <p class="project-subtitle">dev-trends &amp; leetCodeHelper — AI 개발 생산성 도구 자체 제작</p>
-      <p class="project-meta"><span>2026.04</span> &middot; Individual &middot; Python · Spring Boot · Groq · DeepL · GitHub Actions</p>
+      <p class="project-subtitle">dev-trends · leetCodeHelper · IMAP_Digest — AI 개발 생산성 도구 자체 제작</p>
+      <p class="project-meta"><span>2026.04 — 운영 중</span> &middot; Individual &middot; Python · Spring Boot · Groq · DeepL · GitHub Actions</p>
 
       <div class="project-body">
         <div class="block-label">Problem</div>
@@ -419,7 +503,8 @@ footer { padding: 40px 48px; border-top: 1px solid var(--line); font-family: var
             <li><strong>자체 스코어링 공식</strong> — <code>log10(upvotes+1)·1.0 + log10(comments+1)·1.5 + log10(views+1)·0.3</code>으로 상위 5개 선별. DeepL API → deep-translator 폴백 2단계 번역 후 Slack 자동 전송 + 일자별 MD 리포트 Git 자동 커밋.</li>
             <li><strong>leetCodeHelper — LeetCode 제출·AI 리뷰·Git 통합 자동화.</strong> Spring Boot 기반 로컬 서버, LeetCode GraphQL API 연동으로 일일 문제 자동 수신, IntelliJ External Tool로 제출.</li>
             <li><strong>Accepted 시 엔드투엔드 자동화</strong> — <code>Groq API(llama-3.3-70b)</code> 기반 한국어 코드 리뷰 자동 생성(시간/공간 복잡도·풀이 접근법·개선 사항), UnSolved → Solved 자동 이동, Git 커밋·푸시까지 자동 처리.</li>
-            <li><strong>스케줄러 운영</strong> — 일일(<code>0 0 9 * * MON-FRI</code>) · 주간(<code>0 0 6 * * MON</code>) cron으로 문제 동기화.</li>
+            <li><strong>스케줄러 운영</strong> — 일일(<code>0 0 9 * * MON-FRI</code>) · 주간(<code>0 0 6 * * MON</code>) cron으로 문제 동기화. 이후 <strong>Chrome 익스텐션(Manifest V3)으로 재구축</strong>해 로컬 서버 없이 동작.</li>
+            <li><strong>IMAP_Digest — 메일 요약 Slack 발송.</strong> 네이버 · Gmail 미확인 메일을 LLM 없이 추출 요약, 전송 성공분만 읽음 처리해 유실 방지. IMAP·HTTP를 mock으로 격리한 테스트 71개.</li>
           </ol>
         </div>
       </div>
@@ -428,7 +513,7 @@ footer { padding: 40px 48px; border-top: 1px solid var(--line); font-family: var
         <div class="block-label">Stack</div>
         <div style="grid-column:2 / -1;">
           <div class="stack-row">
-            <span class="chip">Python</span><span class="chip">Spring Boot</span><span class="chip">Java</span><span class="chip">Groq API</span><span class="chip">DeepL API</span><span class="chip">GitHub Actions</span><span class="chip">GraphQL</span><span class="chip">Slack Webhook</span>
+            <span class="chip">Python</span><span class="chip">Spring Boot</span><span class="chip">Java</span><span class="chip">Groq API</span><span class="chip">DeepL API</span><span class="chip">GitHub Actions</span><span class="chip">GraphQL</span><span class="chip">Slack Webhook</span><span class="chip">Chrome Extension</span><span class="chip">IMAP</span>
           </div>
         </div>
       </div>
@@ -441,17 +526,17 @@ footer { padding: 40px 48px; border-top: 1px solid var(--line); font-family: var
 
     <article class="project">
       <div class="project-header">
-        <div class="project-num">№ 02</div>
-        <h3 class="project-title">POST <span class="it">EAT</span>.</h3>
-        <span class="project-tag live">● In Progress</span>
+        <div class="project-num">№ 03</div>
+        <h3 class="project-title">youtube<span class="it">Maker</span>.</h3>
+        <span class="project-tag accent">● AI Pipeline</span>
       </div>
-      <p class="project-subtitle">음식 사진 기반 미니멀 푸드 다이어리 앱 — 린 스타트업 기반 팀 프로젝트</p>
-      <p class="project-meta"><span>2026.03 — 현재</span> &middot; TroisLab (3인) &middot; 기획 + 백엔드 API + DB 전담</p>
+      <p class="project-subtitle">성과 피드백 기반 숏폼 자동 생산·채널 운영 시스템</p>
+      <p class="project-meta"><span>2026.06 — 운영 중</span> &middot; Individual &middot; Python · ffmpeg · xAI · ElevenLabs · YouTube API</p>
 
       <div class="project-body">
-        <div class="block-label">Vision</div>
+        <div class="block-label">Problem</div>
         <div class="block-content" style="grid-column:2 / -1;">
-          <p><strong>린 스타트업(Lean Startup) + 애자일 스프린트 전략 기반.</strong> MVP 검증 후 단계적 확장 로드맵을 수립하고, 목표를 <em>재방문 실사용자 100명 확보 → 유료 전환율 3%(Freemium 구독 모델)</em>로 구체화했습니다. 단순 "기능 구현"이 아닌 <em>서비스 관점</em>의 설계를 실험 중인 프로젝트입니다.</p>
+          <p>숏폼을 지속 생산하려면 대본 · 음성 · 영상 합성 · 업로드 · 성과 분석을 매번 수작업으로 반복해야 합니다. <strong>성과가 좋은 주제를 스스로 학습하는 자동 파이프라인</strong>으로 해결했습니다.</p>
         </div>
       </div>
 
@@ -459,6 +544,54 @@ footer { padding: 40px 48px; border-top: 1px solid var(--line); font-family: var
         <div class="block-label">Key Implementations</div>
         <div style="grid-column:2 / -1;">
           <ol class="impl-list">
+            <li><strong>전 과정 무인 자동화</strong> — 주제 수집 → 대본(xAI) → TTS(ElevenLabs) → 영상 합성(ffmpeg) → 품질 검수 → 예약 게시 → 성과 분석.</li>
+            <li><strong>성과 피드백 주제 선정 알고리즘 직접 설계</strong> — 영상 점수 = <code>(조회수 + 50×좋아요 + 100×댓글) / 경과일</code>.</li>
+            <li><strong>키워드 베이지안 평균</strong> — prior는 전체 평균, 강도 3. 미사용 주제는 키워드 점수 최대값으로 탐색 유도.</li>
+            <li><strong>탐색-활용 균형</strong> — 80% 점수 가중 랜덤 + 20% 완전 랜덤, 통계 부족·실패 시 FIFO 폴백.</li>
+            <li><strong>품질 게이트와 성과 대시보드</strong> — 업로드 전 LLM 정합성 리뷰, 오디오 정규화, YouTube Analytics 지표 시간별 수집.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="project-body" style="margin-bottom:0;">
+        <div class="block-label">Stack</div>
+        <div style="grid-column:2 / -1;">
+          <div class="stack-row">
+            <span class="chip">Python</span><span class="chip">ffmpeg</span><span class="chip">xAI API</span><span class="chip">ElevenLabs API</span><span class="chip">YouTube Data API</span><span class="chip">YouTube Analytics API</span><span class="chip">OAuth2</span><span class="chip">Vercel</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-footer">
+        <span class="project-link none">— 비공개 저장소 · 운영 중</span>
+        <span style="font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:0.04em;">PATTERNS &middot; Bayesian Scoring · Explore-Exploit · Feedback Loop</span>
+      </div>
+    </article>
+
+    <article class="project">
+      <div class="project-header">
+        <div class="project-num">№ 04</div>
+        <h3 class="project-title">POST <span class="it">EAT</span>.</h3>
+        <span class="project-tag">Team · Backend</span>
+      </div>
+      <p class="project-subtitle">음식 사진 기반 미니멀 푸드 다이어리 앱 — 린 스타트업 기반 팀 프로젝트</p>
+      <p class="project-meta"><span>2026.01 — 2026.09</span> &middot; TroisLab (3인) &middot; 백엔드 API + DB 담당</p>
+
+      <div class="project-body">
+        <div class="block-label">Vision</div>
+        <div class="block-content" style="grid-column:2 / -1;">
+          <p><strong>린 스타트업(Lean Startup) + 애자일 스프린트 전략 기반.</strong> MVP 검증 후 단계적 확장 로드맵을 수립하고, 목표를 <em>재방문 실사용자 100명 확보 → 유료 전환율 3%(Freemium 구독 모델)</em>로 구체화했습니다. 단순 "기능 구현"이 아닌 <em>서비스 관점</em>의 설계를 실험한 프로젝트입니다.</p>
+        </div>
+      </div>
+
+      <div class="project-body">
+        <div class="block-label">Key Implementations</div>
+        <div style="grid-column:2 / -1;">
+          <ol class="impl-list">
+            <li><strong>소셜 로그인 3종 + JWT</strong> — Google · Kakao · Naver 로그인을 공통 인터페이스로 묶고 자체 토큰 발급.</li>
+            <li><strong>사진 업로드</strong> — 업로드 이미지를 WebP로 변환해 S3에 저장, 가상 스레드 기반 비동기 처리, 로컬·S3 저장소를 <code>FileStorage</code> 인터페이스로 분리.</li>
+            <li><strong>게시글·통계 API</strong> — 일·주·월 단위 조회와 작성·수정·삭제, 음식·지역·시간대·월별 통계.</li>
+            <li><strong>좋아요 이벤트 구조 설계(팀원과 공동)</strong> — Kafka + Transactional Outbox 이벤트 처리와 Redis 캐싱 구조.</li>
             <li><strong>Flyway 기반 DB 마이그레이션 관리</strong> — 스키마 변경 이력을 코드로 관리, 팀 간 DB 동기화 문제 사전 차단.</li>
             <li><strong>JPA AOP로 쿼리 타이밍 로깅</strong> — 모든 리포지토리 호출의 실행 시간을 자동 수집, 병목 조기 발견 체계.</li>
             <li><strong>Docker 멀티스테이지 빌드(Alpine)</strong> — 이미지 크기 최소화, 빌드 캐시 최적화.</li>
@@ -472,20 +605,20 @@ footer { padding: 40px 48px; border-top: 1px solid var(--line); font-family: var
         <div class="block-label">Stack</div>
         <div style="grid-column:2 / -1;">
           <div class="stack-row">
-            <span class="chip">Spring Boot 3.x</span><span class="chip">JPA</span><span class="chip">MariaDB</span><span class="chip">Flyway</span><span class="chip">Docker Multi-stage</span><span class="chip">GitHub Actions</span><span class="chip">AWS ECR / EC2 / SSM</span><span class="chip">Flutter (협업)</span><span class="chip">Notion</span>
+            <span class="chip">Java 21</span><span class="chip">Spring Boot 3.5</span><span class="chip">JPA</span><span class="chip">MariaDB</span><span class="chip">Flyway</span><span class="chip">AWS S3</span><span class="chip">Docker Multi-stage</span><span class="chip">GitHub Actions</span><span class="chip">AWS ECR / EC2 / SSM</span><span class="chip">Flutter (협업)</span><span class="chip">Notion</span>
           </div>
         </div>
       </div>
 
       <div class="project-footer">
-        <span class="project-link none">— 진행 중 · 공개 예정</span>
+        <span class="project-link none">— 비공개 저장소 · TroisLab</span>
         <span style="font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:0.04em;">LEAN &middot; MVP → Paid Conversion · Service Design</span>
       </div>
     </article>
 
     <article class="project">
       <div class="project-header">
-        <div class="project-num">№ 03</div>
+        <div class="project-num">№ 05</div>
         <h3 class="project-title"><span class="it">KNOCK</span></h3>
         <span class="project-tag">Closed · Code Public</span>
       </div>
@@ -519,7 +652,7 @@ footer { padding: 40px 48px; border-top: 1px solid var(--line); font-family: var
             <li><strong>유사도 기반 중복 병합</strong> — 제목·개봉일·감독 등 다중 필드 매칭으로 플랫폼 간 중복 데이터를 단일 레코드로 통합.</li>
             <li><strong>OAuth2 + JWT 이중 토큰</strong> — Access Token은 메모리, Refresh Token은 HttpOnly/Secure Cookie 저장. Authorization Code Flow 직접 구현.</li>
             <li><strong>FCM 푸시 알림 시스템</strong> — 사용자 설정 D-day 기준 오전 9시 자동 발송. 프론트 Service Worker ↔ 백엔드 양방향 아키텍처.</li>
-            <li><strong>Heroku 메모리 제약 트러블슈팅</strong> — R14 메모리 한계 문제를 스케줄링 로직 최적화 + 리소스 분산 + G1GC 튜닝(<code>Xms512m, Xmx2g</code>)으로 해결.</li>
+            <li><strong>Heroku 메모리 제약 트러블슈팅</strong> — R14 메모리 한계 문제를 스케줄링 로직 최적화 + 리소스 분산 + 힙 상한(<code>-Xmx300m</code>) · G1GC 적용으로 대응.</li>
             <li><strong>PWA 적용</strong> — Service Worker·Manifest로 모바일 네이티브 경험 구현.</li>
           </ol>
         </div>
@@ -554,7 +687,7 @@ footer { padding: 40px 48px; border-top: 1px solid var(--line); font-family: var
 
     <article class="project">
       <div class="project-header">
-        <div class="project-num">№ 04</div>
+        <div class="project-num">№ 06</div>
         <h3 class="project-title">Gugudan <span class="it">AI.</span></h3>
         <span class="project-tag">Love-note</span>
       </div>
@@ -598,7 +731,7 @@ footer { padding: 40px 48px; border-top: 1px solid var(--line); font-family: var
 
     <article class="project">
       <div class="project-header">
-        <div class="project-num">№ 05</div>
+        <div class="project-num">№ 07</div>
         <h3 class="project-title">Finance <span class="it">Agent</span>.</h3>
         <span class="project-tag">팀 리더 · 최우수 선정</span>
       </div>
@@ -653,7 +786,7 @@ footer { padding: 40px 48px; border-top: 1px solid var(--line); font-family: var
 
     <article class="project">
       <div class="project-header">
-        <div class="project-num">№ 06</div>
+        <div class="project-num">№ 08</div>
         <h3 class="project-title">Properties <span class="it">Server</span>.</h3>
         <span class="project-tag">Foundation · 2023</span>
       </div>
@@ -723,11 +856,11 @@ footer { padding: 40px 48px; border-top: 1px solid var(--line); font-family: var
       </div>
       <div class="skill-cat">
         <div class="skill-cat-label"><div class="skill-cat-name">Frontend</div><div class="skill-cat-idx">02</div></div>
-        <div class="skill-items"><span class="primary">React</span><span class="sep">·</span><span class="primary">Vue.js</span><span class="sep">·</span>Next.js<span class="sep">·</span>JavaScript<span class="sep">·</span>TypeScript<span class="sep">·</span>XML<span class="sep">·</span>jQuery<span class="sep">·</span>Flutter<span class="note"> (협업)</span></div>
+        <div class="skill-items"><span class="primary">React</span><span class="sep">·</span><span class="primary">Vue.js</span><span class="sep">·</span>Next.js<span class="sep">·</span>JavaScript<span class="sep">·</span>TypeScript<span class="sep">·</span>IBSheet<span class="sep">·</span>XML<span class="sep">·</span>jQuery<span class="sep">·</span>Flutter<span class="note"> (협업)</span></div>
       </div>
       <div class="skill-cat">
         <div class="skill-cat-label"><div class="skill-cat-name">Database</div><div class="skill-cat-idx">03</div></div>
-        <div class="skill-items"><span class="primary">Oracle</span><span class="sep">·</span><span class="primary">MariaDB</span><span class="sep">·</span>MySQL<span class="sep">·</span>Redis<span class="sep">·</span>PL/SQL 프로시저·함수 설계<span class="sep">·</span>쿼리 최적화<span class="sep">·</span>INDEX 튜닝</div>
+        <div class="skill-items"><span class="primary">Oracle</span><span class="sep">·</span><span class="primary">Tibero</span><span class="sep">·</span><span class="primary">MariaDB</span><span class="sep">·</span>MySQL<span class="sep">·</span>PostgreSQL<span class="sep">·</span>Redis<span class="sep">·</span>PL/SQL 프로시저·함수 설계<span class="sep">·</span>쿼리 최적화<span class="sep">·</span>INDEX 튜닝<span class="sep">·</span>DB 이관<span class="note"> (Oracle ↔ Tibero)</span></div>
       </div>
       <div class="skill-cat">
         <div class="skill-cat-label"><div class="skill-cat-name">Search <span style="font-style:normal;font-family:var(--mono);font-size:13px;color:var(--muted);">/ 검색엔진</span></div><div class="skill-cat-idx">04</div></div>
@@ -735,14 +868,18 @@ footer { padding: 40px 48px; border-top: 1px solid var(--line); font-family: var
       </div>
       <div class="skill-cat">
         <div class="skill-cat-label"><div class="skill-cat-name">DevOps / Infra</div><div class="skill-cat-idx">05</div></div>
-        <div class="skill-items"><span class="primary">AWS</span><span class="note"> (EC2 · S3 · CloudFront · Route53 · Cognito)</span><span class="sep">·</span><span class="primary">Docker</span><span class="sep">·</span>Heroku<span class="sep">·</span>Azure AD SSO<span class="sep">·</span>GitHub Actions<span class="sep">·</span>Git</div>
+        <div class="skill-items"><span class="primary">AWS</span><span class="note"> (EC2 · S3 · CloudFront · Route53 · Cognito)</span><span class="sep">·</span><span class="primary">GCP</span><span class="note"> (Cloud Run · Cloud Scheduler · Pub/Sub)</span><span class="sep">·</span>Firebase<span class="note"> (Hosting · FCM · Firestore)</span><span class="sep">·</span><span class="primary">Docker</span><span class="sep">·</span>Heroku<span class="sep">·</span>Azure AD SSO<span class="sep">·</span>GitHub Actions<span class="note"> (CI/CD · WIF)</span><span class="sep">·</span>GitLab<span class="sep">·</span>Git</div>
       </div>
       <div class="skill-cat">
         <div class="skill-cat-label"><div class="skill-cat-name">AI / Automation</div><div class="skill-cat-idx">06</div></div>
-        <div class="skill-items"><span class="primary">Python</span><span class="sep">·</span><span class="primary">FastAPI</span><span class="sep">·</span><span class="primary">Multi-Agent</span><span class="sep">·</span>RAG<span class="sep">·</span>gRPC<span class="sep">·</span>Selenium<span class="sep">·</span>OpenAI API<span class="sep">·</span>Groq API<span class="sep">·</span>DeepL API<span class="sep">·</span>FCM<span class="note"> (Firebase)</span><span class="sep">·</span>Claude Code</div>
+        <div class="skill-items"><span class="primary">Python</span><span class="sep">·</span><span class="primary">FastAPI</span><span class="sep">·</span><span class="primary">Multi-Agent</span><span class="sep">·</span>RAG<span class="sep">·</span>gRPC<span class="sep">·</span>Selenium<span class="sep">·</span>OpenAI API<span class="sep">·</span>Groq API<span class="sep">·</span>DeepL API<span class="sep">·</span>xAI(Grok)<span class="sep">·</span>ElevenLabs API<span class="sep">·</span>YouTube API<span class="sep">·</span>ffmpeg<span class="sep">·</span>Claude Code</div>
       </div>
-      <div class="skill-cat" style="grid-column:1 / -1;">
-        <div class="skill-cat-label"><div class="skill-cat-name">Collaboration</div><div class="skill-cat-idx">07</div></div>
+      <div class="skill-cat">
+        <div class="skill-cat-label"><div class="skill-cat-name">Test</div><div class="skill-cat-idx">07</div></div>
+        <div class="skill-items"><span class="primary">JUnit</span><span class="sep">·</span><span class="primary">MockWebServer</span><span class="note"> (외부 API 격리)</span><span class="sep">·</span>pytest<span class="note"> (mock 격리)</span></div>
+      </div>
+      <div class="skill-cat">
+        <div class="skill-cat-label"><div class="skill-cat-name">Collaboration</div><div class="skill-cat-idx">08</div></div>
         <div class="skill-items"><span class="primary">Notion</span><span class="note"> (백로그·WBS·이슈트래킹)</span><span class="sep">·</span>Slack<span class="sep">·</span>GitHub<span class="sep">·</span>Figma<span class="sep">·</span>Jira</div>
       </div>
     </div>
@@ -758,7 +895,7 @@ footer { padding: 40px 48px; border-top: 1px solid var(--line); font-family: var
       <div class="algo-hero">
         <div class="algo-tier">Solved.ac &middot; 백준 온라인 저지</div>
         <div class="algo-value">Platinum<span class="it"> IV</span></div>
-        <div class="algo-sub">상위 2.51% · 전국 #4,701 · CLASS 5</div>
+        <div class="algo-sub">상위 2.52% · 전국 #4,728 · CLASS 5</div>
         <div class="algo-stats">
           <div class="algo-stat"><div class="v">3,516<span class="u">문제</span></div><div class="l">Problems Solved</div></div>
           <div class="algo-stat"><div class="v">560<span class="u">일</span></div><div class="l">Longest Streak</div></div>
@@ -786,7 +923,7 @@ footer { padding: 40px 48px; border-top: 1px solid var(--line); font-family: var
         <h3 class="learn-title">Personal <em>Study</em></h3>
         <div class="learn-period">2022 — 현재 · 개인 기술 학습 아카이브</div>
         <div class="learn-body">
-          <p>Notion 원본을 GitHub에 동기화 운영하는 학습 저장소. <strong>총 270+ 문서, 8개 카테고리</strong>로 분류해 실무에서 마주친 문제의 배경을 체계적으로 다집니다.</p>
+          <p>Notion 원본을 GitHub에 동기화 운영하는 학습 저장소. <strong>총 270+ 문서, 9개 카테고리</strong>로 분류해 실무에서 마주친 문제의 배경을 체계적으로 다집니다.</p>
           <div class="learn-cats">
             <div><span class="k">Backend</span>JAVA · Kotlin(자바 개발자를 위한 Kotlin 입문 · 다재다능 코틀린 프로그래밍) · Spring(토비의 스프링 VOL1 · 뉴렉처 · OAuth2 · Cloud) · Elasticsearch(Elastic Guide 8.9)</div>
             <div><span class="k">DevOps</span>Docker &amp; CI · AWS · Observability · REST API · JBoss · Hadoop</div>
@@ -847,8 +984,8 @@ footer { padding: 40px 48px; border-top: 1px solid var(--line); font-family: var
         <a href="https://github.com/keaunsolNa/PersonalStudy" target="_blank" rel="noopener">PersonalStudy</a>
       </div>
       <div class="contact-cell">
-        <div class="label">Main Project</div>
-        <a href="https://github.com/keaunsolNa/Knock" target="_blank" rel="noopener">KNOCK</a>
+        <div class="label">Main Projects</div>
+        <a href="https://github.com/keaunsolNa/SubscribeInventory" target="_blank" rel="noopener">SubscribeInventory</a> · <a href="https://github.com/keaunsolNa/Knock" target="_blank" rel="noopener">KNOCK</a>
       </div>
     </div>
     <div style="margin-top:64px; font-family:var(--serif); font-style:italic; font-size:20px; color:var(--ink); max-width:620px; line-height:1.55;">

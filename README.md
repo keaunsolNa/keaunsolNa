@@ -81,7 +81,7 @@ Oracle에 파편화된 수백 개 공통코드를 **BizUnit → CodeSys → Code
 
 **주력 (실무 1년+)** &nbsp; Java · Spring Boot · Spring Security · JSP · Oracle · PL/SQL · Vue.js
 
-**실무 경험** &nbsp; Tibero · IBSheet · Kotlin · JPA · Elasticsearch · Nori · MariaDB · Redis · Docker · GitHub Actions · AWS(EC2/S3/CloudFront) · GCP(Cloud Run) · Firebase · Heroku · React · Next.js
+**실무 경험** &nbsp; Linux(로그 확인 · 배포 관리) · Tibero · IBSheet · Kotlin · JPA · Elasticsearch · Nori · MariaDB · Redis · Docker · GitHub Actions · AWS(EC2/S3/CloudFront) · GCP(Cloud Run) · Firebase · Heroku · React · Next.js
 
 **학습/확장** &nbsp; Python · FastAPI · Multi-Agent · RAG · gRPC · Kafka
 
